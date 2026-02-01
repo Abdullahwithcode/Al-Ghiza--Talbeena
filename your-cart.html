@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Your Cart</title>
+</head>
+
+<body>
+    <div style="max-width:1000px;margin:80px auto;padding:20px;">
+        <h1 style="text-align:center;margin-bottom:18px;">Your Cart</h1>
+
+        <div id="cart-container"
+            style="background:white;border-radius:10px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+            <div id="items"></div>
+
+            <div id="empty" style="text-align:center;padding:40px;color:var(--gray);display:none;">Your cart is empty.
+            </div>
+
+            <div id="summary" style="margin-top:20px;display:none;">
+                <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+                    <div style="font-weight:600;font-size:18px;">Grand Total</div>
+                    <div id="grandTotal" style="font-size:18px;font-weight:700;color:var(--brown);"></div>
+                </div>
+
+                <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="index.html"
+                        style="text-decoration:none;color:var(--cream);background:var(--black);padding:10px 16px;border-radius:8px;">Continue
+                        Shopping</a>
+                    <button id="clearCart"
+                        style="background:#bbb;color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;">Clear
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fmt(n) {
+            return 'Rs.' + (n).toLocaleString();
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('items');
+            const emptyEl = document.getElementById('empty');
+            const summaryEl = document.getElementById('summary');
+            const grandEl = document.getElementById('grandTotal');
+
+            const cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            itemsEl.innerHTML = '';
+
+            if (!cart || cart.length === 0) {
+                emptyEl.style.display = 'block';
+                summaryEl.style.display = 'none';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+            summaryEl.style.display = 'block';
+
+            let grand = 0;
+
+            cart.forEach((it, idx) => {
+                const price = Number(it.priceNum || 0);
+                const qty = Number(it.qty || 0);
+                const subtotal = price * qty;
+                grand += subtotal;
+
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                row.style.gap = '16px';
+                row.style.alignItems = 'center';
+                row.style.padding = '12px 6px';
+                row.style.borderBottom = '1px solid #f1f1f1';
+
+                const imgWrap = document.createElement('div');
+                imgWrap.style.width = '84px';
+                imgWrap.style.flex = '0 0 84px';
+                const img = document.createElement('img');
+                img.src = it.img || '';
+                img.alt = 'product';
+                img.style.width = '84px';
+                img.style.height = '84px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '8px';
+                imgWrap.appendChild(img);
+
+                const detail = document.createElement('div');
+                detail.style.flex = '1';
+                const title = document.createElement('div');
+                title.textContent = it.priceText || '';
+                title.style.fontWeight = '600';
+                title.style.marginBottom = '6px';
+
+                const meta = document.createElement('div');
+                meta.style.color = 'var(--gray)';
+                meta.textContent = 'Quantity: ' + qty + ' × ' + fmt(price);
+
+                detail.appendChild(title);
+                detail.appendChild(meta);
+
+                const money = document.createElement('div');
+                money.style.textAlign = 'right';
+                money.style.minWidth = '140px';
+                money.innerHTML = '<div style="font-weight:700">' + fmt(subtotal) + '</div>' +
+                    '<div style="font-size:12px;color:var(--gray);">Subtotal</div>';
+
+                row.appendChild(imgWrap);
+                row.appendChild(detail);
+                row.appendChild(money);
+
+                itemsEl.appendChild(row);
+            });
+
+            grandEl.textContent = fmt(grand);
+        }
+
+        document.getElementById('clearCart').addEventListener('click', () => {
+            if (!confirm('Clear all items from cart?')) return;
+            localStorage.removeItem('cartItems');
+            renderCart();
+        });
+
+        renderCart();
+    </script>
+</body>
+
+</html>

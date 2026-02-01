@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #e63946;
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 12px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.cart-dropdown {
+  position: fixed;
+  right: 20px;
+  bottom: 86px;
+  width: 300px;
+  max-height: 360px;
+  overflow: auto;
+  background: white;
+  color: #222;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  z-index: 1600;
+  display: none;
+  padding: 12px;
+}
+
+.cart-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.cart-row img { width: 48px; height: 48px; object-fit: cover; border-radius:6px }
+.cart-row .info { font-size: 14px }
+.cart-dropdown .empty { text-align: center; color: #666 }
+
+</style>
+  <title>Talbeena | Sunnah Nutrition</title>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <a href="#" class="logo">
+      <img src="./assets/logo.jpeg" alt="Talbeena Logo">
+    </a>
+
+    <!-- TOGGLE BUTTON (MOBILE) -->
+    <div class="menu-toggle" id="menuToggle">
+      ☰
+    </div>
+
+    <!-- NAV LINKS -->
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ingredients">Ingredients</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#benefits">Health Benefits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+
+
+
+
+<!-- HERO IMAGE (IMG TAG) -->
+<section class="img-hero">
+  <img 
+    src="./assets/banner2.png"     alt="Hero Banner" 
+    class="img-hero__image"
+  />
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="container about-grid">
+
+    <!-- LEFT CONTENT -->
+    <div class="about-content">
+      <h2>What is Talbeena?</h2>
+      <p>
+        <strong>Talbeena</strong> ek natural aur nutritious ghiza hai jo 
+        <strong>jau (barley)</strong> se tayar ki jati hai.  
+        Yeh <strong>Rasool Allah ﷺ</strong> ki Sunnah hai jo jism ko quwat,
+        dil ko sukoon aur sehat ko behtar banati hai.
+      </p>
+
+      <p>
+        Talbeena ko khas taur par <strong>kamzori, hazme ke masail,
+        stress aur thakan</strong> ke liye istemal kiya jata hai.
+        Yeh bachon, buzurgon aur har umar ke afraad ke liye mufeed hai.
+      </p>
+
+      <ul class="about-points">
+        <li>🌾 100% Natural Barley</li>
+        <li>🕋 Sunnah Based Nutrition</li>
+        <li>💪 Strength & Energy</li>
+        <li>🧠 Mental Peace</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="about-image">
+      <img src="./assets/Chocolate_Talbeena.jpg" alt="About Talbeena">
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS SECTION -->
+<section class="ingredients-section" id="ingredients">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="ingredients-header">
+      <h2>Pure & Natural Ingredients</h2>
+      <p>
+        Talbeena sirf behtareen aur Sunnah ke mutabiq natural ingredients se tayar ki jati hai.
+      </p>
+    </div>
+
+    <!-- INGREDIENTS GRID -->
+    <div class="ingredients-grid">
+
+      <!-- CARD 1 -->
+      <div class="ingredient-card">
+        <span class="ingredient-badge core">Core</span>
+        <div class="ingredient-icon">🌾</div>
+        <h3>Barley (Jau)</h3>
+        <p>
+          Fiber aur energy ka bunyadi source jo hazme aur dil ke liye behtareen hai.
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="ingredient-card">
+        <span class="ingredient-badge core">Core</span>
+        <div class="ingredient-icon">🥛</div>
+        <h3>Milk / Water</h3>
+        <p>
+          Body hydration aur nutrients absorption ke liye zaroori.
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="ingredient-card">
+        <span class="ingredient-badge sunnah">Sunnah</span>
+        <div class="ingredient-icon">🍯</div>
+        <h3>Pure Honey</h3>
+        <p>
+          Natural sweetness ke sath immunity aur energy ko boost karta hai.
+        </p>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="ingredient-card">
+        <span class="ingredient-badge optional">Optional</span>
+        <div class="ingredient-icon">🌰</div>
+        <h3>Dry Fruits</h3>
+        <p>
+          Badam aur akhrot extra nutrition aur taste ke liye shamil kiye ja sakte hain.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- TRUST STRIP -->
+    <div class="ingredients-trust">
+      <span>❌ No Chemicals</span>
+      <span>🌿 100% Natural</span>
+      <span>🕋 Sunnah Based</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="popular-products" id="products">
+  <h2 class="title">Best Sellers</h2>
+  <p class="subtitle">The most popular items across all categories</p>
+
+  <div class="product-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card" id="product-card-1">
+      <img src="./assets/sell-1.png" alt="Power Talbeena">
+      <h3>Power Talbeena</h3>
+
+      <span class="badge">Best Seller</span>
+
+      <div class="rating">
+        ★★★★★ <span>(229)</span>
+      </div>
+
+      <div class="price">
+        <span class="new">Rs.4,999</span>
+        <span class="old">Rs.6,499</span>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" id="product-card-2">
+      <img src="./assets/sell-2.png" alt="Power Talbeena For Woman">
+      <h3>Power Talbeena For Woman</h3>
+      <span class="badge">Best Seller</span>
+
+      <div class="rating">
+        ★★★★★ <span>(11)</span>
+      </div>
+
+      <div class="price">
+        <span class="new">Rs.3,499</span>
+        <span class="old">Rs.4,999</span>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card" id="product-card-3">
+      <img src="./assets/sell-3.png" alt="Almond Talbeena">
+      <h3>Almond Talbeena<br>(With Extra Nuts)</h3>
+
+      <span class="badge">Best Seller</span>
+
+      <div class="rating">
+        ★★★★★ <span>(74)</span>
+      </div>
+
+      <div class="price">
+        <span class="from">From Rs.1,599</span>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card" id="product-card-4">
+      <img src="./assets/sell-4.png" alt="Sugar Free Talbeena">
+      <h3>Sugar Free Talbeena</h3>
+
+      <span class="badge">Best Seller</span>
+
+      <div class="rating">
+        ★★★★★ <span>(97)</span>
+      </div>
+
+      <div class="price">
+        <span class="from">From Rs.1,599</span>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card" id="product-card-5">
+      <img src="./assets/sell-5.png" alt="Chocolate Talbeena">
+      <h3>Chocolate Talbeena</h3>
+
+      <span class="badge">Best Seller</span>
+
+      <div class="rating">
+        ★★★★★ <span>(28)</span>
+      </div>
+
+      <div class="price">
+        <span class="from">From Rs.1,599</span>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card" id="product-card-6">
+      <img src="./assets/sell-6.png" alt="Ajwa Talbeena">
+      <h3>Ajwa Talbeena</h3>
+
+      <div class="rating">
+        ★★★★☆ <span>(37)</span>
+      </div>
+
+      <div class="price">
+        <span class="from">From Rs.1,749</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="new-arrivals">
+  <h2 class="title">New Arrivals</h2>
+  <p class="subtitle">Pure Honey, Perfectly Packed</p>
+
+  <div class="arrival-grid">
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-1.png" alt="Power Honey Sachets">
+      </div>
+      <h3>Power Honey Sachets</h3>
+      <div class="rating">★★★★★ <span>(5)</span></div>
+      <div class="price">Rs.3,099</div>
+    </div>
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-2.png" alt="Black Seed Honey Sachets">
+      </div>
+      <h3>Black Seed Honey Sachets</h3>
+      <div class="rating">★★★★☆ <span>(3)</span></div>
+      <div class="price">Rs.1,599</div>
+    </div>
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-3.png" alt="Saffron Honey Sachets">
+      </div>
+      <h3>Saffron Honey Sachets</h3>
+      <div class="rating">★★★★☆ <span>(7)</span></div>
+      <div class="price">Rs.2,599</div>
+    </div>
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-4.png" alt="Shilajit Honey Sachets">
+      </div>
+      <h3>Shilajit Honey Sachets</h3>
+      <div class="rating">★★★★★ <span>(6)</span></div>
+      <div class="price">Rs.2,099</div>
+    </div>
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-5.png" alt="Weight Loss Honey Sachets">
+      </div>
+      <h3>Weight Loss Honey Sachets</h3>
+      <div class="rating">★★★★☆ <span>(7)</span></div>
+      <div class="price">Rs.1,599</div>
+    </div>
+
+    <div class="arrival-card">
+      <div class="img-wrap">
+        <img src="./assets/new-6.png" alt="Acacia Honey Sachets">
+      </div>
+      <h3>Acacia Honey Sachets</h3>
+      <div class="rating">★★★★★ <span>(3)</span></div>
+      <div class="price">Rs.1,099</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HEALTH BENEFITS SECTION -->
+<section class="health-benefits" id="benefits">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="benefits-header">
+      <h2>Health Benefits of Talbeena</h2>
+      <p>
+        Talbeena is a Sunnah-based nutritious food that strengthens the body, calms the heart, and supports overall health.
+      </p>
+    </div>
+
+    <!-- BENEFITS GRID -->
+    <div class="benefits-grid">
+
+      <!-- CARD 1 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">💪</div>
+        <h3>Boosts Strength</h3>
+        <p>
+          Provides essential nutrients and energy for your daily activities.
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">🧠</div>
+        <h3>Enhances Mental Peace</h3>
+        <p>
+          Helps reduce stress, anxiety, and promotes calmness of mind.
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">❤️</div>
+        <h3>Supports Heart Health</h3>
+        <p>
+          Rich in barley fiber which is good for heart and digestion.
+        </p>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">🌿</div>
+        <h3>Natural & Sunnah Based</h3>
+        <p>
+          Made with natural ingredients following Sunnah guidance.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <h1 class="benefits-header">CONTACT US</h1>
+  <div class="contact-container">
+
+    <!-- Left Info -->
+    <div class="contact-info">
+      <h2>GET IN TOUCH</h2>
+      <p>
+        Have questions about our products or need support?
+        Our team is here to help you.
+      </p>
+
+      <ul>
+        <li><strong>Email:</strong> support@yourbrand.com</li>
+        <li><strong>Phone:</strong> +92 300 1234567</li>
+        <li><strong>Working Hours:</strong> Mon – Sat (10am – 7pm)</li>
+      </ul>
+    </div>
+
+    <!-- Right Form -->
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="tel" placeholder="Your Phone">
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand with Logo -->
+    <div class="footer-col brand">
+      <img src="./assets/logo.jpeg" alt="YourBrand Logo" class="footer-logo">
+      <p>
+        Premium quality supplements designed to support
+        your fitness and health journey.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#category">Categories</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 AL-GHIZA. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<div class="cart-icon" id="cartIcon">
+  <a href="#" aria-label="Cart" id="cartToggle">
+    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+    <span class="cart-badge" id="cartBadge">0</span>
+  </a>
+  <div class="cart-dropdown" id="cartDropdown"></div>
+</div>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+  });
+
+
+
+</script>
+
+<script>
+  // Product card click: send image src and price to add-cart.html via query params
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const imgEl = card.querySelector('img');
+      const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
+
+      // Try different price selectors that exist in cards
+      let priceText = '';
+      const newPrice = card.querySelector('.price .new');
+      const fromPrice = card.querySelector('.price .from');
+      const plainPrice = card.querySelector('.price');
+
+      if (newPrice) priceText = newPrice.textContent.trim();
+      else if (fromPrice) priceText = fromPrice.textContent.trim();
+      else if (plainPrice) priceText = plainPrice.textContent.trim();
+
+      const url = 'add-cart.html?img=' + encodeURIComponent(imgSrc) + '&price=' + encodeURIComponent(priceText);
+      window.location.href = url;
+    });
+  });
+</script>
+
+<script>
+  function loadCartUI() {
+    const cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+    const badge = document.getElementById('cartBadge');
+    const dropdown = document.getElementById('cartDropdown');
+    const totalQty = cart.reduce((s,i) => s + (i.qty||0), 0);
+    if (badge) badge.textContent = totalQty;
+
+    if (!dropdown) return;
+    dropdown.innerHTML = '';
+    if (cart.length === 0) {
+      dropdown.innerHTML = '<div class="empty">Cart is empty</div>';
+      return;
+    }
+
+    cart.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+      row.innerHTML = `
+        <img src="${item.img}" alt="item" />
+        <div class="info">
+          <div>${item.priceText}</div>
+          <div>Qty: ${item.qty} • Rs.${(item.priceNum*item.qty).toLocaleString()}</div>
+        </div>
+      `;
+      dropdown.appendChild(row);
+    });
+
+    const checkout = document.createElement('div');
+    checkout.style.textAlign = 'center';
+    checkout.innerHTML = '<a href="your-cart.html" style="display:inline-block;margin-top:8px;padding:8px 12px;background:#000;color:#fbedd2;border-radius:6px;text-decoration:none;">View Cart</a>';
+    dropdown.appendChild(checkout);
+  }
+
+  document.getElementById('cartToggle').addEventListener('click', function(e){
+    e.preventDefault();
+    const dd = document.getElementById('cartDropdown');
+    if (!dd) return;
+    dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // initialize on load
+  document.addEventListener('DOMContentLoaded', loadCartUI);
+  // also load immediately in case script runs after DOM ready
+  loadCartUI();
+</script>
+
+</body>
+</html>

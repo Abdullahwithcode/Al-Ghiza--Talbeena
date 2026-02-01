@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Add to cart</title>
+</head>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f9f2e7;
+        color: black;
+        line-height: 1.6;
+
+    }
+
+    .add-cart {
+        max-width: 600px;
+        margin: 100px auto;
+        display: flex;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .cart-image {
+        max-width: 200px;
+        margin-bottom: 20px;
+
+    }
+
+    .cart-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 15px;
+    }
+
+    .cart-detail {
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    .cart-detail h2 {
+        margin-bottom: 10px;
+    }
+
+    .cart-detail a {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: none;
+        color: #fbedd2;
+        background: black;
+        padding: 10px 15px;
+        border-radius: 5px;
+
+    }
+
+    .cart-detail a:hover {
+        background: #333;
+        transform: scale(1.05);
+    }
+
+    .counter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .counter p {
+        font-size: 20px;
+
+        text-align: center;
+    }
+
+    .counter button {
+        padding: 10px 15px;
+        border: none;
+        background: black;
+        color: #fbedd2;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .counter button:hover {
+        background: #333;
+        transform: scale(1.05);
+    }
+    .cart-detail button.add-btn {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: none;
+        color: #fbedd2;
+        background: black;
+        padding: 10px 15px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <div class="add-cart">
+        <div class="cart-image">
+            <img src="" alt="Add to cart">
+        </div>
+        <div class="cart-detail">
+
+            <h2>Your Cart</h2>
+            <p id="rate"></p>
+            <p id="total"></p>
+            <div class="counter">
+                <button id="btnminus">-</button>
+                <p id="count">0</p>
+                <button id="btnplus">+</button>
+
+                <button id="btnreset">Reset</button>
+            </div>
+            <button id="btnAddCart" class="add-btn">Add to Cart</button>
+            <a href="index.html">Continue Shopping</a>
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
